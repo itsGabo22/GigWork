@@ -129,8 +129,12 @@ const monoSvg = svgDoc(
   fgVB,
   markElements({ g: '#fff', body: 'none', lines: '#fff', id: 'mo', knockout: true, gap: 14 }),
 );
-// Splash image: colour mark (white briefcase) on transparent, same safe-zone framing.
-const splashSvg = svgDoc(fgVB, colourMark('sp'));
+// Splash image: REVERSED mark (white G, purple briefcase) — the brand purple G on #100D18 is only
+// ~1.6:1, so dark backgrounds use the app-icon artwork without its tile. Same safe-zone framing.
+const splashSvg = svgDoc(fgVB, iconInner.replaceAll('ic-', 'sp-'));
+// Reversed mark for dark backgrounds (intro finale, splash).
+const reversedSvg = svgDoc(markVB, '<title>GigWork</title>' + iconInner.replaceAll('ic-', 'rv-'));
+write(out('assets/brand/logo-mark-reversed.svg'), reversedSvg);
 // Legacy/full icon (used for `icon`): full-bleed square tile.
 const fullIconSvg = svgDoc(
   `${tx} ${ty} ${S} ${S}`,
@@ -156,6 +160,7 @@ const run = async () => {
   await png(bgSvg, out('assets/generated/adaptive-background.png'), 1024);
   await png(monoSvg, out('assets/generated/adaptive-monochrome.png'), 1024);
   await png(splashSvg, out('assets/generated/splash-icon.png'), 1024);
+  await png(reversedSvg, out('assets/brand/png/logo-mark-reversed.png'), { w: 1192, h: 910 });
   await png(notifSvg, out('assets/generated/notification-icon.png'), 96);
 
   // ---- 5. 3D shapes for the intro ------------------------------------------------------------
