@@ -71,13 +71,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     prev.current = resolved;
     if (!ready || reduceMotion) return;
     setVeilColor(from);
-    veil.value = 1;
-    veil.value = withTiming(0, {
-      duration: motion.duration.slow,
-      easing: Easing.out(Easing.cubic),
-    });
+    veil.set(1);
+    veil.set(withTiming(0, { duration: motion.duration.slow, easing: Easing.out(Easing.cubic) }));
   }, [resolved, ready, reduceMotion, veil]);
-  const veilStyle = useAnimatedStyle(() => ({ opacity: veil.value }));
+  const veilStyle = useAnimatedStyle(() => ({ opacity: veil.get() }));
 
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(theme.colors.background).catch(() => {});
