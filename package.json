@@ -10,7 +10,8 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "brand:build": "node scripts/brand/build-brand.mjs"
+    "brand:build": "node scripts/brand/build-brand.mjs",
+    "check:contrast": "node --no-warnings --experimental-strip-types scripts/check-contrast.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/outfit": "^0.4.3",
