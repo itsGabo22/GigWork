@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="217 -18 760 760"><title>GigWork</title><path d="M387 -18 H807 A170 170 0 0 1 977 152 V572 A170 170 0 0 1 807 742 H387 A170 170 0 0 1 217 572 V152 A170 170 0 0 1 387 -18 Z" fill="#401080"/>
+  <defs>
+    <clipPath id="ic-clip"><circle cx="667" cy="362" r="218"/></clipPath>
+    <mask id="ic-ring" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+      <circle cx="667" cy="362" r="218" fill="#fff"/>
+      <path d="M744 283.5 L772 283.5 L800 291 L1000 90 L1000 352 L760 363 L756 300 Z" fill="#000"/>
+      
+    </mask>
+    <mask id="ic-detail" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+      <rect width="1254" height="1254" fill="#fff"/>
+    </mask>
+  </defs>
+  <g mask="url(#ic-ring)">
+    <circle cx="667" cy="362" r="218" fill="#FFFFFF"/>
+  </g>
+  <path d="M588 283 H756 A12 12 0 0 1 768 295 V403 A85 85 0 0 1 683 488 H628 A80 80 0 0 1 548 408 V323 A40 40 0 0 1 588 283 Z" fill="#401080"/><path d="M644 237 H704 A22 22 0 0 1 726 259 V300 A0 0 0 0 1 726 300 H622 A0 0 0 0 1 622 300 V259 A22 22 0 0 1 644 237 Z" fill="#401080"/>
+  <g mask="url(#ic-detail)" clip-path="url(#ic-clip)">
+    <path d="M655 258 H693 A12 12 0 0 1 705 270 V283 A0 0 0 0 1 705 283 H643 A0 0 0 0 1 643 283 V270 A12 12 0 0 1 655 258 Z" fill="#FFFFFF"/>
+    <path d="M540 349 Q620 372 700 367 L768 362 L900 356 L900 402 L768 396 Q650 392 540 372 Z" fill="#FFFFFF"/>
+    <path d="M661 353 H690 A9 9 0 0 1 699 362 V401 A9 9 0 0 1 690 410 H661 A9 9 0 0 1 652 401 V362 A9 9 0 0 1 661 353 Z" fill="#FFFFFF"/>
+  </g>
+  <path d="M390.5 276 H495.5 A21.5 21.5 0 0 1 517 297.5 V297.5 A21.5 21.5 0 0 1 495.5 319 H390.5 A21.5 21.5 0 0 1 369 297.5 V297.5 A21.5 21.5 0 0 1 390.5 276 Z" fill="#FF7900"/><path d="M330.5 352 H409.5 A21.5 21.5 0 0 1 431 373.5 V373.5 A21.5 21.5 0 0 1 409.5 395 H330.5 A21.5 21.5 0 0 1 309 373.5 V373.5 A21.5 21.5 0 0 1 330.5 352 Z" fill="#FF7900"/><path d="M381.5 427 H470.5 A21.5 21.5 0 0 1 492 448.5 V448.5 A21.5 21.5 0 0 1 470.5 470 H381.5 A21.5 21.5 0 0 1 360 448.5 V448.5 A21.5 21.5 0 0 1 381.5 427 Z" fill="#FF7900"/>
+</svg>

@@ -16,11 +16,31 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   orientation: 'portrait',
   userInterfaceStyle: 'automatic',
   platforms: ['android'],
+  icon: './assets/generated/icon.png',
+  backgroundColor: '#100D18',
   android: {
     package: 'com.gigwork.app',
     predictiveBackGestureEnabled: false,
+    adaptiveIcon: {
+      foregroundImage: './assets/generated/adaptive-foreground.png',
+      backgroundColor: '#401080',
+      monochromeImage: './assets/generated/adaptive-monochrome.png',
+    },
   },
-  plugins: ['expo-router'],
+  plugins: [
+    'expo-router',
+    [
+      // Same in light and dark: the intro (first JS frame) starts on this exact frame.
+      'expo-splash-screen',
+      {
+        backgroundColor: '#100D18',
+        image: './assets/generated/splash-icon.png',
+        imageWidth: 240,
+        resizeMode: 'contain',
+        dark: { backgroundColor: '#100D18', image: './assets/generated/splash-icon.png' },
+      },
+    ],
+  ],
   experiments: {
     typedRoutes: true,
   },

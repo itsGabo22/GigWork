@@ -7,3 +7,5 @@ design-source
 .verification
 package-lock.json
 assets/generated
+src/features/intro/logoShapes.generated.ts
+assets/brand/*.svg
