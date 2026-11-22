@@ -53,16 +53,16 @@ live ONLY in `src/config/defaults.ts` until they move to an admin-editable table
 
 Brand: purple `#401080`, orange `#FF7900`. Font: **Outfit** (`@expo-google-fonts/outfit`).
 
-| Token | Light | Dark |
-|---|---|---|
-| background | `#F8F7FB` | `#100D18` |
-| surface | `#FFFFFF` | `#1D1729` |
-| surfaceSecondary | `#F0ECF5` | `#2A2238` |
-| primary / onPrimary | `#401080` / `#FFFFFF` | `#B89AFF` / `#100D18` |
-| accent / onAccent | `#D65C00` / see tokens | `#FF8A24` / see tokens |
-| textPrimary | `#21172E` | `#F5F2FA` |
-| textSecondary | `#736A80` | `#A9A1B8` |
-| border | `#E7E1EF` | `#3C334B` |
+| Token                            | Light                                   | Dark                                    |
+| -------------------------------- | --------------------------------------- | --------------------------------------- |
+| background                       | `#F8F7FB`                               | `#100D18`                               |
+| surface                          | `#FFFFFF`                               | `#1D1729`                               |
+| surfaceSecondary                 | `#F0ECF5`                               | `#2A2238`                               |
+| primary / onPrimary              | `#401080` / `#FFFFFF`                   | `#B89AFF` / `#100D18`                   |
+| accent / onAccent                | `#D65C00` / see tokens                  | `#FF8A24` / see tokens                  |
+| textPrimary                      | `#21172E`                               | `#F5F2FA`                               |
+| textSecondary                    | `#736A80`                               | `#A9A1B8`                               |
+| border                           | `#E7E1EF`                               | `#3C334B`                               |
 | success / warning / error / info | `#16834A` `#A86200` `#C83242` `#245FCE` | `#42D392` `#FFC46B` `#FF7081` `#7DAEFF` |
 
 Plus spacing (4-pt), radius, elevation, typography scale and motion (durations, springs) tokens.
