@@ -12,6 +12,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { IntroOverlay, introPlayed } from '@/features/intro/IntroOverlay';
 import { hydrateLanguage } from '@/i18n';
 import { ThemeProvider, useTheme } from '@/theme';
 
@@ -60,14 +61,16 @@ function AppShell() {
     };
   }, [theme]);
 
+  // The intro plays once per cold start; it hides the native splash itself on its first frame.
+  const [showIntro, setShowIntro] = useState(() => !introPlayed());
   useEffect(() => {
-    if (ready) void SplashScreen.hideAsync();
-  }, [ready]);
+    if (ready && !showIntro) void SplashScreen.hideAsync();
+  }, [ready, showIntro]);
 
   if (!ready) return null;
   return (
     <NavThemeProvider value={navTheme}>
-      <StatusBar style={theme.name === 'dark' ? 'light' : 'dark'} />
+      <StatusBar style={showIntro || theme.name === 'dark' ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
           headerShown: false,
@@ -75,6 +78,7 @@ function AppShell() {
           contentStyle: { backgroundColor: theme.colors.background },
         }}
       />
+      {showIntro ? <IntroOverlay onFinish={() => setShowIntro(false)} /> : null}
     </NavThemeProvider>
   );
 }
