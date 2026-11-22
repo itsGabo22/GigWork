@@ -59,7 +59,9 @@ Brand: purple `#401080`, orange `#FF7900`. Font: **Outfit** (`@expo-google-fonts
 | surface                          | `#FFFFFF`                               | `#1D1729`                               |
 | surfaceSecondary                 | `#F0ECF5`                               | `#2A2238`                               |
 | primary / onPrimary              | `#401080` / `#FFFFFF`                   | `#B89AFF` / `#100D18`                   |
-| accent / onAccent                | `#D65C00` / see tokens                  | `#FF8A24` / see tokens                  |
+| accent                           | `#D65C00`                               | `#FF8A24`                               |
+| accentFill / onAccent (buttons)  | `#BF5500` / `#FFFFFF`                   | `#FF8A24` / `#100D18`                   |
+| borderStrong (input boundary)    | `#736A80`                               | `#A9A1B8`                               |
 | textPrimary                      | `#21172E`                               | `#F5F2FA`                               |
 | textSecondary                    | `#736A80`                               | `#A9A1B8`                               |
 | border                           | `#E7E1EF`                               | `#3C334B`                               |
@@ -67,6 +69,15 @@ Brand: purple `#401080`, orange `#FF7900`. Font: **Outfit** (`@expo-google-fonts
 
 Plus spacing (4-pt), radius, elevation, typography scale and motion (durations, springs) tokens.
 Run `npm run check:contrast` after any color change.
+
+Contrast rules (documented exceptions in `scripts/check-contrast.mjs`):
+
+- Filled orange buttons use `accentFill` (light white-on-`#D65C00` is only 3.90:1).
+- `accent` as text only at large sizes or for icons (light: 3.65:1 on background).
+- Light theme: no `warning`/`success` text on `background`/`surfaceSecondary` (use surface, or
+  icon + `textPrimary`); `textSecondary` on `surfaceSecondary` only at ≥ 18px semibold.
+- On dark/purple backgrounds (splash, intro finale) use the **reversed** mark
+  (`assets/brand/logo-mark-reversed.svg`: white G, purple briefcase) — purple G on `#100D18` is 1.6:1.
 
 ## Folder map
 
