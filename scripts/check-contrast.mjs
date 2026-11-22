@@ -69,16 +69,8 @@ const PAIRS = [
 ];
 
 /** Documented, accepted failures: theme:fg/bg → usage rule + proposal. */
-const KNOWN = {
-  'light:textSecondary/surfaceSecondary':
-    'Rule: on surfaceSecondary, secondary text is only used at ≥ 18px semibold (large); chips use textPrimary.',
-  'light:warning/background':
-    'Rule: warning text is shown on surface (cards), or as an icon + textPrimary label on background.',
-  'light:warning/surfaceSecondary': 'Rule: warning text is not placed on surfaceSecondary.',
-  'light:success/background':
-    'Rule (4.4996:1, borderline): success text is shown on surface, or as icon + textPrimary label.',
-  'light:success/surfaceSecondary': 'Rule: success text is not placed on surfaceSecondary.',
-};
+/** Documented, accepted failures: theme:fg/bg → usage rule. Empty: every pair passes. */
+const KNOWN = {};
 
 let unexplained = 0;
 const rows = [];

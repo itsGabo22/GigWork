@@ -63,19 +63,17 @@ Brand: purple `#401080`, orange `#FF7900`. Font: **Outfit** (`@expo-google-fonts
 | accentFill / onAccent (buttons)  | `#BF5500` / `#FFFFFF`                   | `#FF8A24` / `#100D18`                   |
 | borderStrong (input boundary)    | `#736A80`                               | `#A9A1B8`                               |
 | textPrimary                      | `#21172E`                               | `#F5F2FA`                               |
-| textSecondary                    | `#736A80`                               | `#A9A1B8`                               |
+| textSecondary                    | `#71687D`                               | `#A9A1B8`                               |
 | border                           | `#E7E1EF`                               | `#3C334B`                               |
-| success / warning / error / info | `#16834A` `#A86200` `#C83242` `#245FCE` | `#42D392` `#FFC46B` `#FF7081` `#7DAEFF` |
+| success / warning / error / info | `#157C46` `#9E5C00` `#C83242` `#245FCE` | `#42D392` `#FFC46B` `#FF7081` `#7DAEFF` |
 
 Plus spacing (4-pt), radius, elevation, typography scale and motion (durations, springs) tokens.
 Run `npm run check:contrast` after any color change.
 
-Contrast rules (documented exceptions in `scripts/check-contrast.mjs`):
+Contrast rules (`npm run check:contrast` must report every pair passing):
 
 - Filled orange buttons use `accentFill` (light white-on-`#D65C00` is only 3.90:1).
 - `accent` as text only at large sizes or for icons (light: 3.65:1 on background).
-- Light theme: no `warning`/`success` text on `background`/`surfaceSecondary` (use surface, or
-  icon + `textPrimary`); `textSecondary` on `surfaceSecondary` only at ≥ 18px semibold.
 - On dark/purple backgrounds (splash, intro finale) use the **reversed** mark
   (`assets/brand/logo-mark-reversed.svg`: white G, purple briefcase) — purple G on `#100D18` is 1.6:1.
 
