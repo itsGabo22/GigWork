@@ -11,6 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "brand:build": "node scripts/brand/build-brand.mjs",
+    "check:i18n": "node --no-warnings --experimental-strip-types scripts/check-i18n.mjs",
     "check:contrast": "node --no-warnings --experimental-strip-types scripts/check-contrast.mjs"
   },
   "dependencies": {
@@ -21,12 +22,15 @@
     "expo-dev-client": "~58.0.21",
     "expo-font": "~58.0.12",
     "expo-linking": "~58.0.17",
+    "expo-localization": "~58.0.5",
     "expo-router": "~58.0.32",
     "expo-splash-screen": "~58.0.14",
     "expo-status-bar": "~58.0.5",
     "expo-system-ui": "~58.0.7",
+    "i18next": "^27.2.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "react-i18next": "^18.0.3",
     "react-native": "0.88.1",
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
