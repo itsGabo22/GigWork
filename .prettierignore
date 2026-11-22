@@ -1,0 +1,9 @@
+node_modules
+android
+ios
+.expo
+dist
+design-source
+.verification
+package-lock.json
+assets/generated
