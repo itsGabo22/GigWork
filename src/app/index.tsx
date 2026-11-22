@@ -1,5 +1,6 @@
-import { View } from 'react-native';
+import { Redirect } from 'expo-router';
 
+// TEMP(Phase 0): routes to the design system until onboarding + tabs land.
 export default function Index() {
-  return <View style={{ flex: 1 }} />;
+  return <Redirect href="/dev/design-system" />;
 }
