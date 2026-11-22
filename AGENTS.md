@@ -71,7 +71,7 @@ Run `npm run check:contrast` after any color change.
 ## Folder map
 
 ```
-app/                 Expo Router routes (_layout, intro, onboarding, (tabs)/, settings, dev/)
+src/app/             Expo Router routes (SDK 58 default: _layout, onboarding, (tabs)/, settings, dev/)
 src/components/ui/   Themed, accessible base components
 src/features/        Feature modules (intro/, onboarding/, …)
 src/theme/           Tokens, ThemeProvider, useTheme
