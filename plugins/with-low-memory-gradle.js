@@ -9,8 +9,12 @@
  * Opt-in, dev only — restrict native ABIs via an env var at prebuild/run time:
  *   $env:GIGWORK_ANDROID_ABIS = 'x86_64'   # emulator ABI (adb shell getprop ro.product.cpu.abi)
  * When the variable is unset (release / CI builds), the template default (all four ABIs) is kept.
+ *
+ * Native C++ (CMake/Ninja): Ninja otherwise runs one clang per logical core (16 here → ~18 jobs
+ * per module, several GB of RAM). A Ninja job pool caps concurrent compiles per module to
+ * GIGWORK_NATIVE_JOBS (default 2). Output is identical; only the build is slower.
  */
-const { withGradleProperties } = require('expo/config-plugins');
+const { withGradleProperties, withProjectBuildGradle } = require('expo/config-plugins');
 
 const ALLOWED_ABIS = ['armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'];
 
@@ -20,7 +24,37 @@ function setProp(props, key, value) {
   else props.push({ type: 'property', key, value });
 }
 
+const MARKER = '// gigwork: native job pool';
+const nativeJobs = () => {
+  const n = parseInt(process.env.GIGWORK_NATIVE_JOBS || '2', 10);
+  return Number.isFinite(n) && n > 0 ? n : 2;
+};
+const jobPoolSnippet = (n) => `
+${MARKER}
+subprojects { p ->
+  def pool = {
+    def ext = p.extensions.findByName('android')
+    def cmake = ext?.defaultConfig?.externalNativeBuild?.cmake
+    if (cmake != null) {
+      cmake.arguments('-DCMAKE_JOB_POOLS=compile=${n}', '-DCMAKE_JOB_POOL_COMPILE=compile')
+    }
+  }
+  // :app may already be evaluated (RN root-project plugin) - configure it directly then.
+  if (p.state.executed) { pool() } else { p.afterEvaluate { pool() } }
+}
+`;
+
+function withNativeJobPool(config) {
+  return withProjectBuildGradle(config, (cfg) => {
+    if (!cfg.modResults.contents.includes(MARKER)) {
+      cfg.modResults.contents += jobPoolSnippet(nativeJobs());
+    }
+    return cfg;
+  });
+}
+
 module.exports = function withLowMemoryGradle(config) {
+  config = withNativeJobPool(config);
   return withGradleProperties(config, (cfg) => {
     const props = cfg.modResults;
     setProp(props, 'org.gradle.jvmargs', '-Xmx2g -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8');
