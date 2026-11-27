@@ -47,6 +47,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-router',
     // Low-memory Gradle settings; GIGWORK_ANDROID_ABIS=x86_64 limits dev builds to one ABI.
     './plugins/with-low-memory-gradle.js',
+    // R8 keep rule so release builds can construct expo-gl's GLView (not an ExpoView).
+    './plugins/with-expo-view-proguard.js',
     [
       // Same in light and dark: the intro (first JS frame) starts on this exact frame.
       'expo-splash-screen',
