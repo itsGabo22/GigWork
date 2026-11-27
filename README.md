@@ -20,9 +20,56 @@ ejemplo). Aún no hay cuentas ni backend: Supabase llega en la Fase 1.
 | Android Studio | con SDK Platform 36/37 y un emulador (AVD) | El NDK y build-tools los descarga Gradle la primera vez |
 | Git            | 2.4x                                       |                                                         |
 
-No se usa EAS Build en la nube ni ningún servicio de pago: todo se compila **localmente**.
+No se usa EAS Build ni ningún servicio de pago. El APK instalable se compila gratis en GitHub
+Actions (runners Linux de GitHub); el desarrollo diario se hace localmente con Metro.
+
+## Instalar el APK en tu celular
+
+El workflow [`.github/workflows/android-apk.yml`](.github/workflows/android-apk.yml) compila un APK
+**standalone** (el JS va dentro; no necesita Metro ni el PC) para `arm64-v8a` y lo publica como
+_pre-release_ en GitHub. No usa secretos ni servicios de pago.
+
+### 1. Lanzar una compilación
+
+```powershell
+git tag apk-<nombre>            # p. ej. apk-phase0-2 (nombre nuevo cada vez)
+git push origin apk-<nombre>
+```
+
+Sigue el progreso en la pestaña **Actions** del repositorio (tarda varios minutos; `gh run watch` si
+tienes el CLI). También se puede lanzar a mano con **Run workflow**: en ese caso no se crea
+release, solo un _artifact_ descargable (14 días).
+
+Cada compilación sube el `versionCode` (número de ejecución), así que un APK nuevo se instala
+encima del anterior.
+
+> Para subir cambios del workflow, el token de `gh` necesita el permiso `workflow`:
+> `gh auth refresh -h github.com -s workflow`.
+
+### 2. Descargar e instalar en el celular
+
+1. En el celular, abre en el navegador la página **Releases** del repositorio:
+   <https://github.com/itsGabo22/GigWork/releases> y entra al release `apk-<nombre>`.
+2. En **Assets**, toca `GigWork-apk-<nombre>-arm64.apk` para descargarlo.
+3. Abre el archivo descargado. Si Android lo pide, permite **"Instalar apps desconocidas"** para
+   ese navegador (Ajustes → Apps → _tu navegador_ → Instalar apps desconocidas).
+4. Si Google Play Protect muestra una advertencia, toca **"Más detalles" → "Instalar de todas
+   formas"** (el APK no viene de Play Store).
+5. Si la instalación se rechaza ("La app no se instaló" / conflicto de firma), **desinstala primero
+   la versión anterior de GigWork** y vuelve a instalar.
+
+Notas:
+
+- El APK está firmado con la **clave de depuración** de la plantilla: sirve **solo para pruebas**
+  y **no es válido para Play Store** (la Fase 6 usará una clave de subida privada).
+- Compara el SHA-256 de las notas del release si quieres comprobar el archivo.
+- Si el repositorio pasa a ser **privado**, hay que iniciar sesión en GitHub en el navegador del
+  celular para poder descargar el APK.
 
 ## Ejecutar en el emulador (PowerShell, paso a paso)
+
+> **En este PC usa el APK de CI** (sección anterior) o Expo Go: el build nativo local no termina
+> por el límite de rutas de Windows (ver "JDK y estado actual del build nativo").
 
 1. **Variables de entorno** (una sola vez, en una PowerShell normal):
 
@@ -77,6 +124,9 @@ Remove-Item Env:EXPO_PUBLIC_INTRO_MODE
 ```
 
 ## Compilar en Windows con poca memoria
+
+> **En este PC: usa CI en su lugar** ("Instalar el APK en tu celular"). Estas notas quedan como
+> referencia de lo que se intentó.
 
 ### Variables solo para la sesión actual (sin tocar el sistema)
 
