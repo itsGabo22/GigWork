@@ -67,10 +67,105 @@ No se usa EAS Build en la nube ni ningún servicio de pago: todo se compila **lo
 
 ### Probar variantes de la intro
 
+`EXPO_PUBLIC_INTRO_MODE` se lee al empaquetar el JS, así que **cada cambio exige reiniciar Metro
+con `--clear`** (solo tiene efecto en builds de desarrollo; en release se ignora):
+
 ```powershell
 $env:EXPO_PUBLIC_INTRO_MODE = '2d'   # o '3d' / 'reduced'
 npx expo start --dev-client --clear
 Remove-Item Env:EXPO_PUBLIC_INTRO_MODE
+```
+
+## Compilar en Windows con poca memoria
+
+### Variables solo para la sesión actual (sin tocar el sistema)
+
+Si no quieres guardar `ANDROID_HOME` de forma permanente (paso 1), basta con definirlo en cada
+PowerShell antes de compilar. Es gratis y no requiere permisos de administrador:
+
+```powershell
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+$env:Path = "$env:ANDROID_HOME\platform-tools;$env:ANDROID_HOME\emulator;$env:Path"
+$env:GIGWORK_ANDROID_ABIS = 'x86_64'   # solo la ABI del emulador (build de desarrollo)
+```
+
+`GIGWORK_ANDROID_ABIS=x86_64` hace que el plugin `plugins/with-low-memory-gradle.js` compile el
+código nativo solo para la ABI del emulador (compruébala con `adb shell getprop ro.product.cpu.abi`).
+Se aplica al ejecutar `npx expo prebuild` / `npx expo run:android`. **Sin la variable** (builds de
+release) se compilan las cuatro ABIs.
+
+### Unidad `W:` por el límite de 260 caracteres
+
+Windows limita las rutas a 260 caracteres y el paso C++ de `react-native-reanimated` las supera
+dentro de `C:\Users\<usuario>\Desktop\work\...`. Paliativo gratuito: mapear la carpeta **padre**
+del proyecto a una letra de unidad corta y compilar desde ahí (por sí solo **no bastó** en este PC;
+ver "JDK y estado actual del build nativo").
+
+```powershell
+subst W: C:\Users\Gabriel\Desktop\work   # crear (se pierde al reiniciar: vuelve a ejecutarlo)
+subst                                    # comprobar que W:\ aparece
+Set-Location W:\GitWork                  # compilar SIEMPRE desde aquí
+subst W: /D                              # deshacer
+```
+
+No mapees la carpeta del proyecto en sí (p. ej. `subst W: ...\GitWork`): rompe el autolinking de Expo.
+
+### Memoria RAM
+
+- La compilación necesita **al menos 5 GB libres** al empezar. Compruébalo con
+  `Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory` (valor en KB).
+- Cierra Android Studio (~2,2 GB) y otras apps pesadas; usa el emulador desde la línea de comandos.
+- **Un proceso pesado a la vez.** El emulador ocupa ~4,5 GB: si no hay memoria suficiente, ciérralo
+  (`adb emu kill`), compila solo el APK y luego abre el emulador para instalarlo:
+
+  ```powershell
+  Set-Location W:\GitWork\android
+  .\gradlew.bat app:assembleDebug
+  .\gradlew.bat --stop                    # libera ~2 GB del daemon de Gradle
+  emulator -avd Medium_Phone_API_37.0 -gpu host
+  adb install -r app\build\outputs\apk\debug\app-debug.apk
+  Set-Location W:\GitWork; npx expo start --dev-client
+  ```
+
+- El plugin limita Gradle a 2 GB de heap, 2 workers, sin builds paralelos, Kotlin dentro del
+  daemon y 2 compilaciones C++ por módulo (`GIGWORK_NATIVE_JOBS`). Es más lento, pero no agota la RAM.
+- Al terminar, detén el daemon: `.\gradlew.bat --stop`.
+
+### JDK y estado actual del build nativo (noviembre 2026)
+
+Gradle 9.4.1 (el wrapper de Expo SDK 58) arranca con JDK 25 (Temurin 25.0.2 o el JBR 25.0.3 de
+Android Studio). **Pero en este PC el build nativo todavía no termina**: el paso C++ de
+`react-native-reanimated` falla con
+
+```
+ninja: error: mkdir(CMakeFiles/reanimated.dir/C_/Users/.../operations): No such file or directory
+```
+
+aunque se compile desde `W:\GitWork`: Gradle sigue resolviendo los módulos nativos a la ruta larga
+`C:\Users\Gabriel\Desktop\work\GitWork\...` (~250 caracteres en ese directorio). Temurin 25.0.2
+deshace la unidad `subst` (`File.getCanonicalPath()` devuelve `C:\...`); el JBR la conserva, pero
+el build con el JBR también falló, así que hay otra parte de la cadena que resuelve la ruta real.
+`-DCMAKE_OBJECT_PATH_MAX` no ayuda (CMake 3.22.1 con Ninja no acorta esas rutas).
+
+Alternativas gratuitas (decisión del dueño):
+
+1. **Clonar el repo en una ruta corta real**, p. ej. `C:\gw` (sin `subst`), y compilar ahí.
+2. Activar las rutas largas de Windows (`LongPathsEnabled`, requiere administrador y cambia el
+   sistema).
+
+Mientras tanto, para probar la app usa **Expo Go** (abajo).
+
+### Probar en Expo Go (sin build nativo)
+
+Expo Go 58.0.6 soporta SDK 58. Verifica la intro (3D, 2D, reducida), temas, idioma, persistencia y
+`formatCOP`; **no** verifica el ícono del launcher, el splash nativo ni el dev build.
+
+```powershell
+# APK oficial (gratis): https://github.com/expo/expo-go-releases/releases/tag/Expo-Go-58.0.6
+adb install -r Expo-Go-58.0.6.apk
+adb reverse tcp:8081 tcp:8081
+npx expo start --go --clear --localhost
+adb shell am start -a android.intent.action.VIEW -d exp://127.0.0.1:8081 host.exp.exponent
 ```
 
 Para ver de nuevo el onboarding: borra los datos de la app (`adb shell pm clear com.gigwork.app`).
