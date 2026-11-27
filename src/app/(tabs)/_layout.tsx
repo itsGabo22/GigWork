@@ -16,7 +16,18 @@ function TabIcon({
   color,
   size,
 }: TabIconProps & { on: IconName; off: IconName }) {
-  return <Ionicons name={focused ? on : off} color={color as string} size={size} />;
+  // Decorative: the glyph is a private-use font character that Android would otherwise merge into
+  // the tab's spoken label (", Home"). The tab title already names it.
+  return (
+    <Ionicons
+      name={focused ? on : off}
+      color={color as string}
+      size={size}
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+      accessibilityElementsHidden
+    />
+  );
 }
 const icon = (on: IconName, off: IconName) =>
   function Icon(p: TabIconProps) {
