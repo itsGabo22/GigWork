@@ -168,6 +168,14 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
+      # R8 obfuscates release stack traces; this maps them back (e.g. `ks0` → real class name).
+      - uses: actions/upload-artifact@v7
+        with:
+          name: r8-mapping-${{ steps.apk.outputs.name }}
+          path: android/app/build/outputs/mapping/release/mapping.txt
+          retention-days: 14
+          if-no-files-found: warn
+
   release:
     name: Publish pre-release
     needs: build
