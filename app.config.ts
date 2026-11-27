@@ -1,6 +1,21 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 /**
+ * Android versionCode must grow with every build so a newer APK installs over an older one.
+ * CI sets GIGWORK_VERSION_CODE to GITHUB_RUN_NUMBER; local builds default to 1.
+ */
+function androidVersionCode(): number {
+  const raw = process.env.GIGWORK_VERSION_CODE;
+  if (raw === undefined || raw === '') return 1;
+  const n = Number(raw);
+  // Play Store limit: 2100000000.
+  if (!Number.isInteger(n) || n < 1 || n > 2_100_000_000) {
+    throw new Error(`GIGWORK_VERSION_CODE must be an integer in 1..2100000000, got "${raw}"`);
+  }
+  return n;
+}
+
+/**
  * Native app configuration (Expo CNG). `android/` is generated from this file by
  * `npx expo prebuild` / `npx expo run:android` and is NOT committed.
  *
@@ -20,6 +35,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   backgroundColor: '#100D18',
   android: {
     package: 'com.gigwork.app',
+    versionCode: androidVersionCode(),
     predictiveBackGestureEnabled: false,
     adaptiveIcon: {
       foregroundImage: './assets/generated/adaptive-foreground.png',
